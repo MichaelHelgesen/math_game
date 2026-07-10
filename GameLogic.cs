@@ -22,18 +22,42 @@ public static class GameLogic
         int gameNumber = 1;
         int gameScore = 0;
 
-        Game game = new Game(gameNumber: gameNumber, gameScore: gameScore, gameType: gameType);
-
+        Game game = new Game
+        {
+            GameNumber = 1
+        };
 
         do
         {
-            Console.WriteLine(gameRounds);
+            var a = Random.Shared.Next(1, 10);
+            int b = Random.Shared.Next(1, 10); ;
+            Console.Clear();
+            Console.WriteLine($"Question {gameRounds}/5: What is {a} x {b}?");
+            int answer = int.Parse(Console.ReadLine());
+            MathQuestion newTask = new MathQuestion
+            {
+                QuestionText = $"{a} x {b}",
+                CorrectAnswer = a * b,
+                PlayerAnswer = answer
+            };
+            if (newTask.IsCorrect)
+            {
+                gameScore++;
+            }
+            game.Questions.Add(newTask);
             gameRounds++;
-            game.GameScore++;
         }
         while (gameRounds < 6);
 
-        Console.WriteLine(game.GameScore);
+        Console.Clear();
+        Console.WriteLine($"Game over for game number {gameNumber}. You scored {gameScore} points.\nHere are the results:\n");
+        foreach (var q in game.Questions)
+        {
+            Console.WriteLine($"{q.QuestionText} = {q.CorrectAnswer}\tYour answer: {q.PlayerAnswer}");
+        }
+        Console.WriteLine("\nDo you want to play again? (Y/N)");
+
+        //PresentMenu("mikke");
 
     }
 
