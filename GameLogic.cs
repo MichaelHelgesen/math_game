@@ -11,13 +11,30 @@ public static class GameLogic
         };
         Console.Clear();
         Console.WriteLine($"You chose {gameType}!\nTry to solve five math problems in a row\nPress enter when ready!");
-        
+
         // Hvordan vente på enter-tast:
         while (Console.ReadKey(true).Key != ConsoleKey.Enter)
         {
             // Ignorerer alle andre taster lydløst
         }
-        
+
+        int gameRounds = 1;
+        int gameNumber = 1;
+        int gameScore = 0;
+
+        Game game = new Game(gameNumber: gameNumber, gameScore: gameScore, gameType: gameType);
+
+
+        do
+        {
+            Console.WriteLine(gameRounds);
+            gameRounds++;
+            game.GameScore++;
+        }
+        while (gameRounds < 6);
+
+        Console.WriteLine(game.GameScore);
+
     }
 
     private static void PresentMenu(string playerName)
@@ -46,7 +63,6 @@ public static class GameLogic
         (selectedGame > 4 || selectedGame < 1);
 
         PlayGame(selectedGame);
-
     }
     public static void StartGame()
     {
@@ -58,5 +74,4 @@ public static class GameLogic
 
         PresentMenu(playerName);
     }
-
 }
