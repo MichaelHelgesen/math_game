@@ -1,3 +1,4 @@
+// Hva betyr static og ikke static igjen?
 public class Game
 {
     public int GameNumber { get; set; }

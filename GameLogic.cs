@@ -12,7 +12,6 @@ public static class GameLogic
         Console.Clear();
         Console.WriteLine($"You chose {gameType}!\nTry to solve five math problems in a row\nPress enter when ready!");
 
-        // Hvordan vente på enter-tast:
         while (Console.ReadKey(true).Key != ConsoleKey.Enter)
         {
             // Ignorerer alle andre taster lydløst
@@ -24,26 +23,45 @@ public static class GameLogic
 
         Game game = new Game
         {
-            GameNumber = 1
+            GameNumber = 1,
+            GameType = operand
         };
 
         do
         {
             var a = Random.Shared.Next(1, 10);
             int b = Random.Shared.Next(1, 10); ;
+            
             Console.Clear();
-            Console.WriteLine($"Question {gameRounds}/5: What is {a} x {b}?");
+            Console.WriteLine($"Question {gameRounds}/5: What is {a} {operand} {b}?");
+            
             int answer = int.Parse(Console.ReadLine());
+            
+            int correctAnswer = 0;
+
+            if (selectedGame == 1)
+                correctAnswer = a + b;
+            
+            else if (selectedGame == 2)
+                correctAnswer = a * b;
+            
+            else if (selectedGame == 3)
+                correctAnswer = a / b;
+            
+            else selectedGame = a - b;
+
             MathQuestion newTask = new MathQuestion
             {
-                QuestionText = $"{a} x {b}",
-                CorrectAnswer = a * b,
+                QuestionText = $"{a} {operand} {b}",
+                CorrectAnswer = correctAnswer,
                 PlayerAnswer = answer
             };
+
             if (newTask.IsCorrect)
             {
                 gameScore++;
             }
+
             game.Questions.Add(newTask);
             gameRounds++;
         }
@@ -51,6 +69,7 @@ public static class GameLogic
 
         Console.Clear();
         Console.WriteLine($"Game over for game number {gameNumber}. You scored {gameScore} points.\nHere are the results:\n");
+
         foreach (var q in game.Questions)
         {
             Console.WriteLine($"{q.QuestionText} = {q.CorrectAnswer}\tYour answer: {q.PlayerAnswer}");
