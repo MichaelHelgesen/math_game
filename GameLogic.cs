@@ -6,12 +6,16 @@ public static class GameLogic
 
     public static void StartGame()
     {
-        Console.WriteLine("Welcome to the Math Game!");
+        string playerName;
+        ConsoleKeyInfo tastInput;
+
+        Console.WriteLine("-- Welcome to the Math Game! --");
         Console.Write("Please enter your name, or press ESC-key to exit(todo): ");
 
-        string playerName = Console.ReadLine();
-
-        PresentMenu(playerName, 1);
+        while (Console.ReadKey(true).Key != ConsoleKey.Escape) {
+            playerName = Console.ReadLine();
+            PresentMenu(playerName, 1);
+        }
     }
 
     private static void PresentMenu(string playerName, int gameNumber)
@@ -65,8 +69,13 @@ public static class GameLogic
             {
                 tastInput = Console.ReadKey(intercept: true);
 
-            } while ((int)char.GetNumericValue(tastInput.KeyChar) > activeMenuChoices.Count);
+            } while ((int)char.GetNumericValue(tastInput.KeyChar) > activeMenuChoices.Count && tastInput.Key == ConsoleKey.Escape);
 
+            if (tastInput.Key == ConsoleKey.Escape)
+            {
+                Environment.Exit(0);
+            }
+            
             selectedGame = (int)char.GetNumericValue(tastInput.KeyChar);
             /*
                         try
@@ -88,7 +97,15 @@ public static class GameLogic
 
         foreach (var g in GameArchive)
         {
-            Console.WriteLine($"{g.GameNumber}");
+            Console.WriteLine($"Game number {g.GameNumber}");
+            Console.WriteLine($"Question\tCorrect answer\tPlayer answer\tResult");
+            int score;
+            foreach (var question in g.Questions)
+            {
+                Console.WriteLine($"{question.QuestionText}\t\t{question.CorrectAnswer}\t\t{question.PlayerAnswer}\t\t{question.IsCorrect}");
+                
+            }
+            Console.WriteLine($"\nScore: {g.GameScore} \n");
         }
 
         Console.WriteLine("\nPress enter to return to menu");
@@ -155,8 +172,8 @@ public static class GameLogic
 
                 }
                 catch (FormatException ex)
-                {
-                    Console.WriteLine($"Error: {ex.Message}");
+                {   
+                    Console.WriteLine($"Only use numbers. Please try again!");
                 }
             }
             while (!validAnswer);
@@ -196,6 +213,7 @@ public static class GameLogic
 
         Console.Clear();
         Console.WriteLine($"Game over for game number {gameNumber}. You scored {gameScore} points.\nHere are the results:\n");
+        game.GameScore = gameScore;
         GameArchive.Add(game);
 
         foreach (var q in game.Questions)
@@ -219,7 +237,7 @@ public static class GameLogic
         }
         else if (tastInput.Key == ConsoleKey.N)
         {
-            Console.WriteLine("Takk for spillet!");
+            Console.WriteLine("Thanks for playing!");
             Environment.Exit(0);
         }
 
