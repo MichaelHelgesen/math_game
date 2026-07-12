@@ -1,5 +1,9 @@
 public static class GameLogic
 {
+
+    // StartGame til Program.cs
+    // PresentMenu -> MenuConstructor
+
     public static void StartGame()
     {
         Console.WriteLine("Welcome to the Math Game!");
@@ -16,37 +20,64 @@ public static class GameLogic
         int selectedGame = 0;
         ConsoleKeyInfo tastInput;
 
+        List<string> allMenuChoices = new List<string> {
+            "Press 1 for addition (+)",
+            "Press 2 for multiplication (+)",
+            "Press 3 for division (+)",
+            "Press 4 for subtraction (+)",
+            "Press 5 for game results",
+            "Press Esc to quit"
+        };
+
+        List<string> activeMenuChoices = new List<string>();
+
+        for (int i = 0; i < 4; i++)
+        {
+            activeMenuChoices.Add(allMenuChoices[i]);
+        }
+
+        if (gameNumber > 1)
+            activeMenuChoices.Add(allMenuChoices[4]);
+        
+        activeMenuChoices.Add(allMenuChoices[5]);
+
 
         do
         {
             Console.Clear();
+            foreach (string menuElement in activeMenuChoices)
+            {
+                Console.WriteLine(menuElement);
+            }
+            /*
             Console.WriteLine($"Choose your math game for game number {gameNumber}, {playerName}\n");
             Console.WriteLine("Press 1 for addition (+)\nPress 2 for multiplication (*)");
             Console.WriteLine("Press 3 for division (/)\nPress 4 for subtraction (-)\n");
+            
             if (gameNumber > 1)
             {
                 Console.WriteLine("Press 5 for game results\n");
             }
-
-            Console.WriteLine("Press ESC to quit");
+            */
+            //Console.WriteLine("Press ESC to quit");
 
             do
-        {
-            tastInput = Console.ReadKey(intercept: true);
-
-        } while (tastInput.KeyChar != '1' && tastInput.KeyChar != '2' && tastInput.KeyChar != '3' && tastInput.KeyChar != '4');
-
-        selectedGame = (int)char.GetNumericValue(tastInput.KeyChar);
-/*
-            try
             {
-                selectedGame = int.Parse(Console.ReadLine());
-            }
-            catch (FormatException ex)
-            {
-                Console.WriteLine($"Error: {ex.Message}");
-            }
-*/
+                tastInput = Console.ReadKey(intercept: true);
+
+            } while ((int)char.GetNumericValue(tastInput.KeyChar) > activeMenuChoices.Count);
+
+            selectedGame = (int)char.GetNumericValue(tastInput.KeyChar);
+            /*
+                        try
+                        {
+                            selectedGame = int.Parse(Console.ReadLine());
+                        }
+                        catch (FormatException ex)
+                        {
+                            Console.WriteLine($"Error: {ex.Message}");
+                        }
+            */
         }
         while (selectedGame > 5 || selectedGame < 1);
 
