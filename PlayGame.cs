@@ -6,7 +6,6 @@ public static class PlayGame
         int gameRounds = 1;
         int gameScore = 0;
         var (operand, gameType) = selectedGame switch
-
         {
             1 => ("+", "addition"),
             2 => ("*", "multiplication"),
@@ -27,12 +26,16 @@ public static class PlayGame
         {
             // Ignorerer alle andre taster lydløst
         }
-
+        
+        // -- Egen metode gather valid answer --
         do
         {
             int a = Random.Shared.Next(1, 10);
             int b = Random.Shared.Next(1, 10);
             int c = a * b;
+            bool validAnswer = false;
+            int answer = 0;
+            int correctAnswer;
 
             Console.Clear();
             if (selectedGame == 3)
@@ -40,9 +43,6 @@ public static class PlayGame
 
             else
                 Console.WriteLine($"Question {gameRounds}/5: What is {a} {operand} {b}?");
-
-            bool validAnswer = false;
-            int answer = 0;
 
             do
             {
@@ -59,11 +59,7 @@ public static class PlayGame
             }
             while (!validAnswer);
 
-
-
-
-            int correctAnswer;
-
+            // -- Egen metode create math problem //
             if (selectedGame == 1)
                 correctAnswer = a + b;
 
@@ -96,11 +92,13 @@ public static class PlayGame
         Console.WriteLine($"Game over for game number {gameNumber}. You scored {gameScore} points.\nHere are the results:\n");
         game.GameScore = gameScore;
 
+        // -- Egen metode display result --
         foreach (var q in game.Questions)
         {
             Console.WriteLine($"{q.QuestionText} = {q.CorrectAnswer}\tYour answer: {q.PlayerAnswer}");
         }
 
+        // -- Egen metode play again--
         Console.WriteLine("\nDo you want to play again? (Y/N): ");
 
         ConsoleKeyInfo tastInput;
